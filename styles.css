@@ -32,7 +32,7 @@ ul{list-style:none}
 .socials a:hover{background:#fff}
 
 /* Stat band */
-.section{max-width:1100px;margin:0 auto;padding:140px 24px 0}
+.section{max-width:1320px;margin:0 auto;padding:140px 24px 0}
 .section h2{font-family:var(--serif);font-weight:600;font-size:clamp(36px,6vw,72px);letter-spacing:-.025em;line-height:1.05;color:var(--text)}
 .section-lead{color:var(--muted);font-size:20px;margin-top:14px}
 
@@ -41,8 +41,8 @@ ul{list-style:none}
 .reveal.in{opacity:1;transform:none}
 
 /* Projects: sticky stack, each card shrinks as the next one covers it */
-.stack{margin-top:56px;padding-bottom:10vh}
-.project{position:sticky;top:calc(32px + var(--i) * 22px);margin-bottom:12vh;background:linear-gradient(145deg,#fbf7f1,#f3ece2);border:1px solid var(--line);border-radius:24px;padding:clamp(28px,4vw,52px);box-shadow:0 24px 60px rgba(70,50,30,.08);transform-origin:50% 0;will-change:transform,filter}
+.stack{margin-top:56px;padding-bottom:0}
+.project{position:sticky;top:calc(32px + var(--i) * 22px);margin-bottom:3vh;background:linear-gradient(145deg,#fbf7f1,#f3ece2);border:1px solid var(--line);border-radius:24px;padding:clamp(28px,4vw,52px);box-shadow:0 24px 60px rgba(70,50,30,.08);transform-origin:50% 0;will-change:transform,filter}
 .project h3{font-family:var(--serif);font-size:clamp(30px,4.4vw,52px);font-weight:600;letter-spacing:-.02em;line-height:1.1;color:var(--text)}
 .tagline{color:var(--accent);font-weight:500;margin:10px 0 22px}
 .project ul{display:grid;gap:12px;max-width:760px;margin-bottom:26px}
@@ -142,6 +142,7 @@ ul{list-style:none}
 .edu .job-head{margin-bottom:0;align-items:flex-start}
 .edu .job-head > div:first-child{flex:1 1 14rem;min-width:0}
 .edu .dates{margin-left:auto;flex:none}
+#education{padding-top:48px}
 .skill-group:nth-child(1){--c:var(--blue)}.skill-group:nth-child(2){--c:var(--green)}.skill-group:nth-child(3){--c:var(--orange)}
 .skill-group:nth-child(4){--c:var(--purple)}.skill-group:nth-child(5){--c:var(--pink)}
 .skill-group h4{color:var(--c)}
@@ -215,7 +216,7 @@ h2{font-weight:700;letter-spacing:-.04em}
 .job-head .meta{margin:2px 0 0}
 .dates{display:flex;align-items:center}
 .leaf{width:60px;flex:none;border-radius:10px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line);text-align:center;box-shadow:0 6px 16px rgba(70,50,30,.08)}
-.leaf b{display:block;background:var(--c,var(--blue));color:#2f2b27;font-size:11px;font-weight:700;padding:3px 0 2px}
+.leaf b{display:block;background:var(--c,var(--blue));color:#fff;font-size:11px;font-weight:700;padding:3px 0 2px}
 .leaf i{display:block;font-style:normal;font-size:21px;font-weight:700;color:var(--text);letter-spacing:-.02em;padding:6px 0 7px}
 .span{position:relative;width:112px;height:48px;margin:0 6px;flex:none}
 .span::before{content:"";position:absolute;left:0;right:6px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,var(--c,var(--blue)),color-mix(in srgb,var(--c,var(--blue)) 35%,transparent));transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease) .35s}
@@ -246,23 +247,30 @@ h2{font-weight:700;letter-spacing:-.04em}
   .socials{gap:8px}
   .socials a,.socials.big a{width:56px;height:56px}
   .socials svg,.socials.big svg{width:28px;height:28px}
-  .section{padding:72px 16px 0}
+  .section{padding:72px 10px 0}
   .section h2{font-size:clamp(32px,10vw,44px)}
-  .timeline{padding-left:26px;margin-top:32px}
-  .timeline .job{padding:18px 14px 16px;margin-bottom:28px;gap:14px}
-  .timeline .job::before{left:-33px;top:28px;width:12px;height:12px;border-width:2px}
+  .timeline{padding-left:18px;margin-top:24px}
+  .timeline .job{padding:18px 12px 16px;margin-bottom:18px;gap:14px}
+  .timeline .job::before{left:-24px;top:28px;width:12px;height:12px;border-width:2px}
   .job-head{gap:12px;margin-bottom:12px}
+  .job li,.project li{font-size:15px}
   .dates{max-width:100%}
   .leaf{width:auto;min-width:48px}
   .leaf b{font-size:10px;padding:3px 4px 2px}
   .leaf i{font-size:16px;padding:5px 4px 6px}
   .span{width:68px;margin:0 4px}
-  .stack{margin-top:28px;padding-bottom:0}
-  .project{position:relative;top:auto;margin-bottom:18px;padding:22px 16px;border-radius:18px}
+  .stack{margin-top:20px;padding-bottom:0}
+  #education{padding-top:28px}
+  .project{position:relative;top:auto;margin-bottom:14px;padding:20px 14px;border-radius:18px}
   .project h3{font-size:clamp(26px,7.5vw,34px)}
-  .edu{padding:16px}
+  .project ul{gap:10px;margin-bottom:20px}
+  .edu{margin-top:18px;padding:14px}
+  .skills{gap:24px;margin-top:32px}
+  .skill-group h4{font-size:19px}
   .logo.wide{width:100%}
   .logo.wide img{max-height:150px}
+  .leet-card{width:100%;margin-top:28px}
+  .contact{padding-bottom:56px}
   .contact h2{font-size:clamp(26px,8vw,34px)}
   .big-mail{font-size:clamp(16px,5vw,22px)}
   .copyright{margin-top:36px}
