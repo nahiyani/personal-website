@@ -167,4 +167,35 @@
   };
   setTheme(document.documentElement.getAttribute('data-theme') === 'dark');
   themeBtn.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') !== 'dark'));
+
+  const contactForm = $('#contactForm');
+  if (contactForm) {
+    const contactStatus = $('#contactStatus');
+    const submitButton = $('button[type="submit"]', contactForm);
+    contactForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      contactStatus.textContent = 'Sending your message...';
+      contactStatus.dataset.state = 'sending';
+      contactForm.setAttribute('aria-busy', 'true');
+      submitButton.disabled = true;
+
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
+        });
+        if (!response.ok) throw new Error('We could not send your message. Please email me directly instead.');
+        contactForm.reset();
+        contactStatus.textContent = 'Thanks for reaching out! I’ll reply as soon as possible.';
+        contactStatus.dataset.state = 'success';
+      } catch (error) {
+        contactStatus.textContent = error instanceof Error ? error.message : 'We could not send your message. Please email me directly instead.';
+        contactStatus.dataset.state = 'error';
+      } finally {
+        contactForm.removeAttribute('aria-busy');
+        submitButton.disabled = false;
+      }
+    });
+  }
 })();

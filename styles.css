@@ -6,7 +6,7 @@
   --ease:cubic-bezier(.28,.11,.32,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
+html{scroll-behavior:smooth;scroll-padding-top:24px;color-scheme:light}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 ul{list-style:none}
@@ -178,6 +178,18 @@ ul{list-style:none}
 .contact .section-lead{max-width:520px;margin-left:auto;margin-right:auto}
 .big-mail{display:inline-block;max-width:100%;margin:38px 0 34px;font-size:clamp(18px,4.6vw,44px);font-weight:600;letter-spacing:-.03em;color:var(--text);background:linear-gradient(90deg,var(--blue),var(--pink)) 0 100%/0 2px no-repeat;padding-bottom:6px;overflow-wrap:anywhere;transition:background-size .5s var(--ease)}
 .big-mail:hover{background-size:100% 2px}
+.contact-form{position:relative;display:grid;gap:18px;width:min(640px,100%);margin:0 auto 40px;text-align:left}
+.contact-form label{display:grid;gap:7px;color:var(--text);font-size:15px;font-weight:600}
+.contact-form input,.contact-form textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);color:var(--text);font:inherit;padding:13px 15px}
+.contact-form textarea{min-height:150px;resize:vertical}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--muted);opacity:.7}
+.contact-form button{justify-self:start;min-height:48px;padding:11px 20px;border:0;border-radius:999px;background:#353e43;color:#f3eadf;font:inherit;font-weight:600;cursor:pointer;transition:transform .25s var(--ease),opacity .2s}
+.contact-form button:hover:not(:disabled){transform:translateY(-2px)}
+.contact-form button:disabled{cursor:wait;opacity:.65}
+.contact-status{min-height:1.6em;text-align:center;color:var(--muted);font-size:14px}
+.contact-status[data-state="error"]{color:#b83c3c}
+.contact-status[data-state="success"]{color:#28734c}
+.contact-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .copyright{margin-top:56px;color:var(--muted);font-size:14px}
 .phone{margin-top:26px;color:var(--muted);font-size:17px}
 .phone a:hover{color:var(--text)}
@@ -272,6 +284,8 @@ h2{font-weight:700;letter-spacing:-.04em}
   .leet-card{width:100%;margin-top:28px}
   .contact{padding-bottom:56px}
   .contact h2{font-size:clamp(26px,8vw,34px)}
+  .contact-form{margin-bottom:32px}
+  .contact-form button{width:100%}
   .big-mail{font-size:clamp(16px,5vw,22px)}
   .copyright{margin-top:36px}
   .theme{top:12px;right:12px}
@@ -322,3 +336,6 @@ html[data-theme="dark"] .socials a.s-linkedin .li-in{display:block}
 html[data-theme="dark"] .socials a.s-github{color:#fff;background:#2D363B;border-color:#5D666B}
 html[data-theme="dark"] .hero h1{color:#fff;-webkit-text-fill-color:#fff}
 html[data-theme="dark"] .leet-card{border:2px solid #fff}
+html[data-theme="dark"] .contact-status[data-state="error"]{color:#ff8a80}
+html[data-theme="dark"] .contact-status[data-state="success"]{color:#8be0ad}
+html[data-theme="dark"] .contact-form button{background:#f3eadf;color:#353e43}

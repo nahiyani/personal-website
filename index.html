@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 <script>
 try { if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
 </script>
@@ -194,14 +194,34 @@ try { if (localStorage.getItem('theme') === 'dark') document.documentElement.set
   </section>
 
   <section class="section contact" id="contact">
-    <h2 class="reveal">I am looking for internships or a new grad role.</h2>
-    <p class="section-lead reveal">Contact me and I’ll get back to you.</p>
+    <h2 class="reveal">Contact me</h2>
+    <p class="section-lead reveal">I am looking for internships or a new grad role. I’ll get back to you.</p>
     <a class="big-mail reveal" href="mailto:nahiyan.ishtiaque@gmail.com">nahiyan.ishtiaque@gmail.com</a>
+    <form class="contact-form reveal" id="contactForm" action="/api/contact" method="post">
+      <div class="contact-honeypot" aria-hidden="true">
+        <label for="contactWebsite">Leave this field empty</label>
+        <input id="contactWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <label>
+        Name
+        <input name="name" type="text" autocomplete="name" maxlength="100" required>
+      </label>
+      <label>
+        Email address
+        <input name="email" type="email" autocomplete="email" maxlength="254" required>
+      </label>
+      <label>
+        Message
+        <textarea name="message" rows="6" maxlength="5000" required></textarea>
+      </label>
+      <button type="submit">Send message</button>
+      <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
+    </form>
     <div class="socials big reveal" data-socials></div>
     <p class="copyright reveal">© 2026 Nahiyan Ishtiaque. All rights reserved.</p>
   </section>
 </main>
-<script src="script.js?v=11"></script>
+<script src="script.js?v=12"></script>
 <script src="analytics.js?v=1"></script>
 </body>
 </html>
